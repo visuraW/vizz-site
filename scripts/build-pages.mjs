@@ -2,9 +2,10 @@
 // The project list is read from public/index.html, so that file stays the single place to edit.
 // Run after changing projects:  node scripts/build-pages.mjs
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const SITE = "https://vizzmade.com";
-const PUB = new URL("../public/", import.meta.url).pathname;
+const PUB = fileURLToPath(new URL("../public/", import.meta.url));
 const home = readFileSync(PUB + "index.html", "utf8");
 
 // Pull the projects array and the shared header/analytics markup out of the homepage.
