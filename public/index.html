@@ -344,11 +344,18 @@ dialog::backdrop{background:var(--bg)}
 // Work made for a brand through another company uses "brand" instead of "client".
 const projects = [
   {
+    title: "Hello Events",
+    client: "Hello Events",
+    type: "Brand film",
+    year: "2026",
+    videos: [{ id: "1253582320", date: "2026-12-08", seconds: 59, cover: "covers/hello-events.webp" }],
+  },
+  {
     title: "The one who knows why",
     client: "Personal",
     type: "Personal film",
     year: "2026",
-    videos: [{ id: "1253581327", date: "2026-12-08", seconds: 48, cover: "https://i.vimeocdn.com/video/2235104721-d20aabf6d12fa99542a3881afd015ab30813f247f3d60ef41d77b4e27ecf1868-d_1280" }],
+    videos: [{ id: "1253581327", date: "2026-12-08", seconds: 48, cover: "covers/the-one-who-knows-why.webp" }],
   },
   {
     title: "Magical Sky",
@@ -508,12 +515,13 @@ const grid = document.getElementById("grid");
 // Every video not listed follows in the order of the projects list above.
 const LAYOUT = [
   ["the-one-who-knows-why/01", "wide"], ["magical-sky/01", "regular"],
+  ["hello-events/01", "wide"], ["magical-sky/02", "regular"],
   ["the-arrival/02", "half"], ["newschoolcommunity/01", "regular"],
   ["down-south-collective/01", "square"], ["base-batches-002/01", "square"], ["themembersonly/01", "square"], ["magical-sky/03", "square"],
   ["pistachiofi/01", "wide"], ["the-weekend-calling/01", "regular"],
   ["themembersonly/02"], ["the-arrival/01"],
   ["the-weekend-calling/02"], ["the-weekend-calling/03"], ["moku-games/01"],
-  ["the-soundgarden/01", "wide"], ["magical-sky/02", "regular"],
+  ["the-soundgarden/01", "wide"],
   ["avantis/01", "square"], ["do-you-feel-it/01", "square"], ["the-weekend-calling/04", "square"], ["avantis/02", "square"],
   ["ilovebrunch/02", "wide"], ["ilovebrunch/03", "narrow"], ["beacon-defi/01", "narrow"],
   ["avantis/04", "narrow"], ["base-app/01", "regular"], ["zora/01", "narrow"],
