@@ -161,7 +161,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <p class="line" id="line">Personal film, 2026</p>
   <div class="player" id="player"></div>
   
-  <div class="story" id="story" hidden></div>
+  <div class="story long" id="story"><p><b>Why I made it</b> This one is a personal belief, not a fact. Other people may see it differently, and that’s fine.</p><p>The belief is that AI is already closer than most people admit. It writes the emails, the code and the art, while everyone keeps saying “not my job, not yet.” So the film asks one question, is it coming for you, and gives the answer that feels true from here: mostly, yes.</p></div>
 
   <h2>More work</h2>
   <div class="more">
@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257383329","cover":"/covers/do-you-feel-it.webp","name":"Do you feel it?","label":"Personal film","line":"Personal film, 2026","story":""}];
+const videos = [{"id":"1257383329","cover":"/covers/do-you-feel-it.webp","name":"Do you feel it?","label":"Personal film","line":"Personal film, 2026","story":"<p><b>Why I made it</b> This one is a personal belief, not a fact. Other people may see it differently, and that’s fine.</p><p>The belief is that AI is already closer than most people admit. It writes the emails, the code and the art, while everyone keeps saying “not my job, not yet.” So the film asks one question, is it coming for you, and gives the answer that feels true from here: mostly, yes.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;

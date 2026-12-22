@@ -161,7 +161,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <p class="line" id="line">Personal film, 2026</p>
   <div class="player" id="player"></div>
   
-  <div class="story" id="story" hidden></div>
+  <div class="story long" id="story"><p><b>Why I made it</b> Most talk about AI asks whether it will take the job. This film asks which part of the person it takes.</p><p>It splits everyone in two: the one who does the work, and the one who knows why it matters. The first is already being learned. The second is the part worth holding on to. The film was made with AI too, so it doesn’t pretend to have an easy answer.</p></div>
 
   <h2>More work</h2>
   <div class="more">
@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1253581327","cover":"/covers/the-one-who-knows-why.webp","name":"The one who knows why","label":"Personal film","line":"Personal film, 2026","story":""}];
+const videos = [{"id":"1253581327","cover":"/covers/the-one-who-knows-why.webp","name":"The one who knows why","label":"Personal film","line":"Personal film, 2026","story":"<p><b>Why I made it</b> Most talk about AI asks whether it will take the job. This film asks which part of the person it takes.</p><p>It splits everyone in two: the one who does the work, and the one who knows why it matters. The first is already being learned. The second is the part worth holding on to. The film was made with AI too, so it doesn’t pretend to have an easy answer.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
