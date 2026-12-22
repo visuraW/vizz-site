@@ -26,7 +26,7 @@ const abs = src => src.startsWith("http") ? src : `${SITE}/${src}`;
 const small = src => src.startsWith("covers/") ? "/" + src.replace("covers/", "covers/sm/") : src;
 const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // "Coast Road for The Weekend Calling"; films with no "for" line are just their name.
-const full = v => v.line.startsWith("for ") ? `${v.name} ${v.line}` : v.name;
+const full = v => v.line.startsWith("for ") && !v.name.startsWith(v.line.slice(4) + ":") ? `${v.name} ${v.line}` : v.name;
 const storyHtml = v => (v.story || []).map(([k, t]) => `<span><b>${esc(k)}</b> ${esc(t)}</span>`).join(" ");
 const iso = s => `PT${Math.floor(s / 60)}M${s % 60}S`;
 
