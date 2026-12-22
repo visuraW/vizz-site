@@ -66,6 +66,9 @@ h1{font-weight:400;font-size:clamp(32px,2.8vw,40px);line-height:1;margin:clamp(1
 .line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2}
 .story{margin:clamp(28px,3.5vw,48px) 0 0;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
 .story b{font-weight:400;color:var(--muted)}
+.story p{margin:0}
+.story p+p{margin-top:.8em}
+.story.long{max-width:32em;font-size:clamp(21px,1.7vw,25px);line-height:1.35}
 h2{font-weight:400;font-size:clamp(24px,2vw,28px);margin:clamp(56px,8vw,100px) 0 16px;border-top:1px solid var(--line);padding-top:24px}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .more a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#f1f1f1}
@@ -156,7 +159,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <p class="line" id="line">Original short, 2026</p>
   <div class="player" id="player"></div>
   
-  <p class="story" id="story" hidden></p>
+  <div class="story long" id="story"><p><b>The idea</b> When people face something they can’t understand, they rarely stop and say “I don’t know.” They start fixing it. Everyone has a suggestion, every suggestion sounds reasonable to the person saying it, and nobody asks the real question: what is this thing?</p><p>That’s the whole film. A bottomless hole opens up, and four neighbours try to solve it with the small ideas they have. In the end they cover it with a traffic cone. The hole is still there. They just can’t see it any more, so it feels solved.</p><p>The starting point was Shinichi Hoshi’s short story Hey, Come Out!, where a village finds a bottomless hole and treats it as something useful. The flat, tired faces come from the films of Roy Andersson and Aki Kaurismäki, where absurd things happen and nobody reacts. The empty, eerie night comes from Courage the Cowardly Dog.</p></div>
 
   <h2>More work</h2>
   <div class="more">
@@ -170,7 +173,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257385471","cover":"/covers/the-right-size.webp","name":"The Right Size","label":"Original short","line":"Original short, 2026","story":""}];
+const videos = [{"id":"1257385471","cover":"/covers/the-right-size.webp","name":"The Right Size","label":"Original short","line":"Original short, 2026","story":"<p><b>The idea</b> When people face something they can’t understand, they rarely stop and say “I don’t know.” They start fixing it. Everyone has a suggestion, every suggestion sounds reasonable to the person saying it, and nobody asks the real question: what is this thing?</p><p>That’s the whole film. A bottomless hole opens up, and four neighbours try to solve it with the small ideas they have. In the end they cover it with a traffic cone. The hole is still there. They just can’t see it any more, so it feels solved.</p><p>The starting point was Shinichi Hoshi’s short story Hey, Come Out!, where a village finds a bottomless hole and treats it as something useful. The flat, tired faces come from the films of Roy Andersson and Aki Kaurismäki, where absurd things happen and nobody reacts. The empty, eerie night comes from Courage the Cowardly Dog.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -183,6 +186,7 @@ function show(i, autoplay) {
   const story = document.getElementById("story");
   story.hidden = !v.story;
   story.innerHTML = v.story;
+  story.classList.toggle("long", v.story.length > 420);
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);
