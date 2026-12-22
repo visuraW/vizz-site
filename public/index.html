@@ -143,13 +143,13 @@ nav{align-items:center}
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:var(--bg)}
 .view{max-width:1280px;margin:0 auto;padding:var(--gutter)}
-.view-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
-.view-top h2{font-weight:400;font-size:clamp(32px,2.8vw,40px);margin:0;line-height:1}
-.close{font-size:22px}
+.view-top{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:baseline;gap:8px;margin-bottom:8px} /* equal sides keep the title centred beside Close */
+.view-top h2{font-weight:400;font-size:clamp(32px,2.8vw,40px);margin:0;line-height:1;grid-column:2;text-align:center;text-wrap:balance}
+.close{font-size:22px;justify-self:end;white-space:nowrap}
 .close:hover{text-decoration:underline}
-.player{aspect-ratio:16/9;background:#000}
+.player{aspect-ratio:16/9;margin:0 auto;background:#000}
 .player iframe{height:100%;border:0}
-.cuts{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.cuts{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;justify-content:center}
 .cuts button{padding:4px 12px;border:1px solid var(--line);font-size:18px}
 .cuts button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .player{position:relative}
@@ -157,8 +157,8 @@ dialog::backdrop{background:var(--bg)}
 .end div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .end button{background:#fff;color:var(--ink);padding:8px 18px;font-size:19px}
 .end button:hover{background:var(--ink);color:#fff}
-.line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2}
-.story{margin:clamp(28px,3.5vw,48px) 0 0;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
+.line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2;text-align:center}
+.story{margin:clamp(28px,3.5vw,48px) auto 0;text-align:center;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
 .story b{font-weight:400;color:var(--muted)}
 .story p{margin:0}
 .story em{font-style:italic;padding:0 .12em;background:#efefef;-webkit-box-decoration-break:clone;box-decoration-break:clone} /* references: *like this* in the text */
