@@ -12,7 +12,7 @@ and a cover image URL.
 
 ## Fonts
 
-- Rubik Black (placeholder for the name), Instrument Serif: both SIL Open Font License, served from `public/fonts/`.
+- Rubik Black (placeholder for the name), Host Grotesk (bold for titles, medium for everything else): both SIL Open Font License, served from `public/fonts/`.
 
 ## Project pages
 
