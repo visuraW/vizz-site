@@ -25,31 +25,35 @@ const label = (p, i) => p.videos.length > 1 ? `No. ${pad(i + 1)}` : p.type;
 const abs = src => src.startsWith("http") ? src : `${SITE}/${src}`;
 const small = src => src.startsWith("covers/") ? "/" + src.replace("covers/", "covers/sm/") : src;
 const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const who = p => p.brand ? ["Brand", p.brand] : ["Client", p.client];
+// "Coast Road for The Weekend Calling"; films with no "for" line are just their name.
+const full = v => v.line.startsWith("for ") ? `${v.name} ${v.line}` : v.name;
+const storyHtml = v => (v.story || []).map(([k, t]) => `<span><b>${esc(k)}</b> ${esc(t)}</span>`).join(" ");
 const iso = s => `PT${Math.floor(s / 60)}M${s % 60}S`;
 
 rmSync(PUB + "work", { recursive: true, force: true });
 
 for (const [n, p] of projects.entries()) {
-  const s = slug(p), url = `${SITE}/work/${s}/`, [whoLabel, whoName] = who(p);
+  const s = slug(p), url = `${SITE}/work/${s}/`;
+  const first = p.videos[0];
   const count = p.videos.length;
-  const title = `${p.title} — ${p.type} by VIZZ`;
+  const title = `${count > 1 ? p.title : full(first)} — ${p.type} by VIZZ`;
   // Search wording per type: shown only to Google (page description and video data), never on the page.
   const KEYWORDS = {
     "AI commercial": "AI commercial and AI video ad",
     "Brand film": "brand film and video production",
     "Event film": "event film and promo video",
     "Personal film": "AI short film",
+    "Original short": "AI short film",
   };
   const kw = KEYWORDS[p.type] || "video production";
   const web3 = p.brand ? " for a Web3 brand" : "";
-  const desc = `${p.title}: ${kw}${count > 1 ? ` (${count} videos)` : ""}${web3}, ${p.year}. Made by VIZZ for startups and brands worldwide.`;
+  const desc = `${count > 1 ? p.title : full(first)}: ${kw}${count > 1 ? ` (${count} videos)` : ""}${web3}, ${p.year}. Made by VIZZ for startups and brands worldwide.`;
   const longDesc = `${desc} VIZZ makes AI commercials, launch videos, brand films and video editing for startups and brands worldwide, from San Francisco tech teams to Web3.`;
   const ld = {
     "@context": "https://schema.org",
     "@graph": p.videos.map((v, i) => ({
       "@type": "VideoObject",
-      name: `${p.title}${count > 1 ? " " + label(p, i) : ""}`,
+      name: full(v),
       description: longDesc,
       thumbnailUrl: abs(v.cover),
       uploadDate: v.date,
@@ -110,7 +114,7 @@ nav{align-items:center}
 nav{display:flex;gap:clamp(18px,2.4vw,32px);font-size:clamp(21px,2vw,27px)}
 nav a:hover{text-decoration:underline}
 main{padding:0 var(--side)}
-h1{font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:clamp(12px,3vw,40px) 0 20px}
+h1{font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:clamp(12px,3vw,40px) 0 8px}
 .player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 .player img{height:100%;object-fit:cover}
 .player iframe{position:absolute;inset:0;height:100%;border:0}
@@ -120,12 +124,14 @@ h1{font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:clamp(12p
 .cuts{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .cuts button{padding:4px 12px;border:1px solid var(--line);font-size:18px}
 .cuts button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-dl{display:grid;grid-template-columns:90px 1fr;gap:6px 16px;margin:24px 0 0;font-size:18px;max-width:420px}
-dt{color:var(--muted)} dd{margin:0}
+.line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.story{margin:clamp(28px,3.5vw,48px) 0 0;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
+.story b{font-weight:400;color:var(--muted)}
 h2{font-weight:400;font-size:clamp(28px,3vw,40px);margin:clamp(56px,8vw,100px) 0 16px;border-top:1px solid var(--line);padding-top:24px}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .more a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#f1f1f1}
 .more img{height:100%;object-fit:cover}
+.more small{display:block;font-size:.75em;opacity:.9}
 .more span{position:absolute;left:14px;top:10px;color:#fff;font-size:22px;text-shadow:0 1px 8px #0008}
 .contact{font-size:clamp(26px,3vw,40px);line-height:1.15;margin:clamp(56px,8vw,100px) 0 0}
 .contact a{border-bottom:1px solid currentColor}
@@ -137,14 +143,15 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 ${ctaArt}
 ${header}
 <main>
-  <h1>${esc(p.title)}</h1>
+  <h1 id="name">${esc(first.name)}</h1>
+  <p class="line" id="line">${esc(first.line)}, ${p.year}</p>
   <div class="player" id="player"></div>
-  ${count > 1 ? `<div class="cuts" id="cuts">${p.videos.map((_, i) => `<button data-i="${i}">${label(p, i)}</button>`).join("")}</div>` : ""}
-  <dl><dt>${whoLabel}</dt><dd>${esc(whoName)}</dd><dt>Type</dt><dd>${p.type}</dd><dt>Year</dt><dd>${p.year}</dd></dl>
+  ${count > 1 ? `<div class="cuts" id="cuts">${p.videos.map((v, i) => `<button data-i="${i}">${esc(v.name)}</button>`).join("")}</div>` : ""}
+  <p class="story" id="story"${first.story ? "" : " hidden"}>${storyHtml(first)}</p>
 
   <h2>More work</h2>
   <div class="more">
-    ${more.map(o => `<a href="/work/${slug(o)}/"><img src="${small(o.videos[0].cover)}" alt="${esc(o.title)}, ${o.type.toLowerCase()} by VIZZ" loading="lazy"><span>${esc(o.title)}</span></a>`).join("\n    ")}
+    ${more.map(o => `<a href="/work/${slug(o)}/"><img src="${small(o.videos[0].cover)}" alt="${esc(full(o.videos[0]))}, ${o.type.toLowerCase()} by VIZZ" loading="lazy"><span>${esc(o.videos[0].name)}<small>${esc(o.videos[0].line)}</small></span></a>`).join("\n    ")}
   </div>
 
   <p class="contact">let's get it made.<br><a href="/#inquiries">Start a project ↗</a> · <a href="mailto:hi@vizzmade.com">hi@vizzmade.com</a> · <a href="https://wa.me/94713417134">WhatsApp</a> · <a href="https://t.me/Viz0005">Telegram</a></p>
@@ -152,7 +159,7 @@ ${header}
 <footer><span>© ${new Date().getFullYear()} VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = ${JSON.stringify(p.videos.map((v, i) => ({ id: v.id, cover: v.cover.startsWith("http") ? v.cover : "/" + v.cover, name: `${p.title} ${label(p, i)}` })))};
+const videos = ${JSON.stringify(p.videos.map((v, i) => ({ id: v.id, cover: v.cover.startsWith("http") ? v.cover : "/" + v.cover, name: v.name, label: label(p, i), line: `${v.line}, ${p.year}`, story: storyHtml(v) })))};
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -160,12 +167,17 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  document.getElementById("name").textContent = v.name;
+  document.getElementById("line").textContent = v.line;
+  const story = document.getElementById("story");
+  story.hidden = !v.story;
+  story.innerHTML = v.story;
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);
     return;
   }
-  gtag("event", "video_play", { project: ${JSON.stringify(p.title)}, video: v.name, video_id: v.id, page: "project" });
+  gtag("event", "video_play", { project: ${JSON.stringify(p.title)}, video: v.label, video_id: v.id, page: "project" });
   player.innerHTML = '<iframe src="https://player.vimeo.com/video/' + v.id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + v.name + '"></iframe>';
   if (!window.Vimeo) return;
   const vp = new Vimeo.Player(player.querySelector("iframe"));

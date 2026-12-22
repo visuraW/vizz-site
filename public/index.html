@@ -78,7 +78,7 @@ nav a:hover{border-color:currentColor}
 .tile .in{position:relative;display:block;height:calc(24.59cqw - 12px);overflow:hidden;background:var(--tile)}
 .tile img{height:100%;object-fit:cover;transition:transform .5s}
 .tile:hover img{transform:scale(1.02)}
-.tile .cap{position:absolute;left:16px;top:12px;right:16px;color:#fff;font-size:clamp(22px,2.4vw,34px);line-height:1.1;z-index:2}
+.tile .cap{position:absolute;left:16px;top:12px;right:16px;color:#fff;font-size:clamp(22px,2.4vw,34px);line-height:1.1;z-index:2;text-wrap:balance}
 .tile .cap small{display:block;font-size:.6em;opacity:.9;margin-top:4px}
 .tile .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0006,#0000 45%,#0005);z-index:1}
 .tile .play{position:absolute;left:16px;bottom:14px;color:#fff;font-size:20px;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .2s;z-index:2}
@@ -142,7 +142,7 @@ nav{align-items:center}
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:var(--bg)}
 .view{max-width:1280px;margin:0 auto;padding:var(--gutter)}
-.view-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.view-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
 .view-top h2{font-weight:400;font-size:clamp(30px,4vw,52px);margin:0;line-height:1}
 .close{font-size:22px}
 .close:hover{text-decoration:underline}
@@ -156,10 +156,9 @@ dialog::backdrop{background:var(--bg)}
 .end div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .end button{background:#fff;color:var(--ink);padding:8px 18px;font-size:19px}
 .end button:hover{background:var(--ink);color:#fff}
-.meta{margin-top:24px}
-.meta dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:6px 16px;font-size:18px;max-width:420px}
-.meta dt{color:var(--muted)}
-.meta dd{margin:0}
+.line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.story{margin:clamp(28px,3.5vw,48px) 0 0;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
+.story b{font-weight:400;color:var(--muted)}
 
 @media (max-width:1100px){
   .inq{grid-template-columns:minmax(0,1fr)}
@@ -332,15 +331,19 @@ dialog::backdrop{background:var(--bg)}
 <dialog id="viewer" aria-labelledby="v-title">
   <div class="view">
     <div class="view-top"><h2 id="v-title"></h2><button class="close" id="v-close">Close ×</button></div>
+    <p class="line" id="v-line"></p>
     <div class="player" id="v-player"></div>
     <div class="cuts" id="v-cuts" role="group" aria-label="Videos in this project"></div>
-    <div class="meta"><dl id="v-facts"></dl></div>
+    <p class="story" id="v-story" hidden></p>
   </div>
 </dialog>
 
 <script>
 // Add work here. Every video gets its own tile on the homepage; inside the viewer, a project's
-// videos are labelled No. 01, No. 02, ... A video without a "cover" uses its Vimeo thumbnail.
+// videos switch by name. A video without a "cover" uses its Vimeo thumbnail.
+// "title" sets the page link (/work/<title>/), so don't change it. What visitors see is each video's
+// "name" and the "line" under it. Optional text under the video, hidden until it's added:
+//   story: [["The brief", "..."], ["The idea", "..."]]   or, for own films, [["Why I made it", "..."]]
 // Work made for a brand through another company uses "brand" instead of "client".
 const projects = [
   {
@@ -348,28 +351,28 @@ const projects = [
     client: "Personal",
     type: "Original short",
     year: "2026",
-    videos: [{ id: "1255575485", date: "2026-12-15", seconds: 41, cover: "https://i.vimeocdn.com/video/2237856394-2b8bd22a08a313498fa4cfbb0dd08e23b4edf4e027a32616f95acd6607e9ae48-d_1280" }],
+    videos: [{ id: "1255575485", name: "Arms! Arms! Arms?", line: "Original short", date: "2026-12-15", seconds: 41, cover: "https://i.vimeocdn.com/video/2237856394-2b8bd22a08a313498fa4cfbb0dd08e23b4edf4e027a32616f95acd6607e9ae48-d_1280" }],
   },
   {
     title: "The Right Size",
     client: "Personal",
     type: "Original short",
     year: "2026",
-    videos: [{ id: "1257385471", cover: "covers/the-right-size.webp", date: "2026-12-22", seconds: 50 }],
+    videos: [{ id: "1257385471", name: "The Right Size", line: "Original short", cover: "covers/the-right-size.webp", date: "2026-12-22", seconds: 50 }],
   },
   {
     title: "Hello Events",
     client: "Hello Events",
     type: "Brand film",
     year: "2026",
-    videos: [{ id: "1253582320", date: "2026-12-08", seconds: 59, cover: "covers/hello-events.webp" }],
+    videos: [{ id: "1253582320", name: "Above the Valley", line: "for Hello Events", date: "2026-12-08", seconds: 59, cover: "covers/hello-events.webp" }],
   },
   {
     title: "The one who knows why",
     client: "Personal",
     type: "Personal film",
     year: "2026",
-    videos: [{ id: "1253581327", date: "2026-12-08", seconds: 48, cover: "covers/the-one-who-knows-why.webp" }],
+    videos: [{ id: "1253581327", name: "The one who knows why", line: "Personal film", date: "2026-12-08", seconds: 48, cover: "covers/the-one-who-knows-why.webp" }],
   },
   {
     title: "Magical Sky",
@@ -377,9 +380,9 @@ const projects = [
     type: "Brand film",
     year: "2026",
     videos: [
-      { id: "1244720096", cover: "covers/magical-sky-01.webp", date: "2026-11-07", seconds: 43 },
-      { id: "1244721930", cover: "covers/magical-sky-02.webp", date: "2026-11-07", seconds: 34 },
-      { id: "1239257105", cover: "covers/magical-sky-03.webp", date: "2026-10-25", seconds: 39 },
+      { id: "1244720096", name: "Before the Music", line: "for Magical Sky", cover: "covers/magical-sky-01.webp", date: "2026-11-07", seconds: 43 },
+      { id: "1244721930", name: "Shades On", line: "for Magical Sky", cover: "covers/magical-sky-02.webp", date: "2026-11-07", seconds: 34 },
+      { id: "1239257105", name: "Body Heat", line: "for Magical Sky", cover: "covers/magical-sky-03.webp", date: "2026-10-25", seconds: 39 },
     ],
   },
   {
@@ -387,14 +390,14 @@ const projects = [
     client: "Personal",
     type: "Personal film",
     year: "2026",
-    videos: [{ id: "1257383329", cover: "covers/do-you-feel-it.webp", date: "2026-12-22", seconds: 29 }],
+    videos: [{ id: "1257383329", name: "Do you feel it?", line: "Personal film", cover: "covers/do-you-feel-it.webp", date: "2026-12-22", seconds: 29 }],
   },
   {
     title: "Exploration Recordings",
     client: "Exploration Recordings",
     type: "Brand film",
     year: "2026",
-    videos: [{ id: "1257383997", cover: "covers/exploration-recordings-v3.webp", date: "2026-12-22", seconds: 51 }],
+    videos: [{ id: "1257383997", name: "Explore / Exploration", line: "for Exploration Recordings", cover: "covers/exploration-recordings-v3.webp", date: "2026-12-22", seconds: 51 }],
   },
   {
     title: "THEMEMBERSONLY",
@@ -402,23 +405,23 @@ const projects = [
     type: "AI commercial",
     year: "2026",
     videos: [
-      { id: "1237331259", cover: "covers/themembersonly-01.webp", date: "2026-10-19", seconds: 33 },
-      { id: "1237329933", cover: "covers/themembersonly-02.webp", date: "2026-10-19", seconds: 30 },
+      { id: "1237331259", name: "Run the City", line: "for THEMEMBERSONLY", cover: "covers/themembersonly-01.webp", date: "2026-10-19", seconds: 33 },
+      { id: "1237329933", name: "Doors at Dusk", line: "for THEMEMBERSONLY", cover: "covers/themembersonly-02.webp", date: "2026-10-19", seconds: 30 },
     ],
   },  {
     title: "NEWSCHOOLCOMMUNITY",
     client: "NEWSCHOOLCOMMUNITY",
     type: "Brand film",
     year: "2026",
-    videos: [{ id: "1229236000", cover: "covers/newschoolcommunity.webp", date: "2026-09-22", seconds: 35 }],
+    videos: [{ id: "1229236000", name: "NEWSCHOOLCOMMUNITY: The Junction", line: "Brand film", cover: "covers/newschoolcommunity.webp", date: "2026-09-22", seconds: 35 }],
   },  {
     title: "The Arrival",
     client: "Hypecraft Events",
     type: "Brand film",
     year: "2026",
     videos: [
-      { id: "1237327851", cover: "covers/arrival-01.webp", date: "2026-10-19", seconds: 48 },
-      { id: "1244720415", cover: "covers/arrival-02.webp", date: "2026-11-07", seconds: 24 },
+      { id: "1237327851", name: "The Arrival", line: "for Hypecraft Events", cover: "covers/arrival-01.webp", date: "2026-10-19", seconds: 48 },
+      { id: "1244720415", name: "Finders Keepers", line: "for Hypecraft Events", cover: "covers/arrival-02.webp", date: "2026-11-07", seconds: 24 },
     ],
   },  {
     title: "The Weekend Calling",
@@ -426,10 +429,10 @@ const projects = [
     type: "Brand film",
     year: "2026",
     videos: [
-      { id: "1237334622", cover: "covers/the-weekend-calling-01.webp", date: "2026-10-19", seconds: 29 },
-      { id: "1244730515", cover: "covers/the-weekend-calling-02.webp", date: "2026-11-07", seconds: 14 },
-      { id: "1244722631", cover: "covers/the-weekend-calling-03.webp", date: "2026-11-07", seconds: 17 },
-      { id: "1251214594", cover: "https://i.vimeocdn.com/video/2232020382-4dac90d7033fcc93bf551e247c92efd8e4eb87278a7af253d8909e3fbe09641a-d_1280", date: "2026-11-30", seconds: 32 },
+      { id: "1237334622", name: "Stuck on the Weekend", line: "for The Weekend Calling", cover: "covers/the-weekend-calling-01.webp", date: "2026-10-19", seconds: 29 },
+      { id: "1244730515", name: "Coast Road", line: "for The Weekend Calling", cover: "covers/the-weekend-calling-02.webp", date: "2026-11-07", seconds: 14 },
+      { id: "1244722631", name: "Meet Me Halfway", line: "for The Weekend Calling", cover: "covers/the-weekend-calling-03.webp", date: "2026-11-07", seconds: 17 },
+      { id: "1251214594", name: "Golden Hour", line: "for The Weekend Calling", cover: "https://i.vimeocdn.com/video/2232020382-4dac90d7033fcc93bf551e247c92efd8e4eb87278a7af253d8909e3fbe09641a-d_1280", date: "2026-11-30", seconds: 32 },
     ],
   },  {
     title: "ILOVEBRUNCH",
@@ -437,37 +440,37 @@ const projects = [
     type: "Brand film",
     year: "2026",
     videos: [
-      { id: "1237339259", cover: "covers/ilovebrunch-01.webp", date: "2026-10-19", seconds: 31 },
-      { id: "1237337468", cover: "covers/ilovebrunch-02.webp", date: "2026-10-19", seconds: 47 },
-      { id: "1244753748", cover: "covers/ilovebrunch-03.webp", date: "2026-11-07", seconds: 64 },
+      { id: "1237339259", name: "The White Suit", line: "for ILOVEBRUNCH", cover: "covers/ilovebrunch-01.webp", date: "2026-10-19", seconds: 31 },
+      { id: "1237337468", name: "Colombo Vice", line: "for ILOVEBRUNCH", cover: "covers/ilovebrunch-02.webp", date: "2026-10-19", seconds: 47 },
+      { id: "1244753748", name: "Side Mission", line: "for ILOVEBRUNCH", cover: "covers/ilovebrunch-03.webp", date: "2026-11-07", seconds: 64 },
     ],
   },  {
     title: "Base Batches 002",
     brand: "Base Batches 002",
     type: "Event film",
     year: "2025",
-    videos: [{ id: "1139007779", cover: "covers/base-batches-002.webp", date: "2025-11-20", seconds: 57 }],
+    videos: [{ id: "1139007779", name: "Base Batches 002: The Final Lap", line: "for Base", cover: "covers/base-batches-002.webp", date: "2025-11-20", seconds: 57 }],
   },
   {
     title: "Beacon DeFi",
     brand: "Beacon DeFi",
     type: "AI commercial",
     year: "2025",
-    videos: [{ id: "1139157218", cover: "covers/beacon-defi.webp", date: "2025-11-20", seconds: 41 }],
+    videos: [{ id: "1139157218", name: "Sunday Drive", line: "for Beacon DeFi", cover: "covers/beacon-defi.webp", date: "2025-11-20", seconds: 41 }],
   },
   {
     title: "CapX AI",
     brand: "CapX AI",
     type: "AI commercial",
     year: "2025",
-    videos: [{ id: "1148315290", cover: "covers/capx-ai.webp", date: "2025-12-20", seconds: 45 }],
+    videos: [{ id: "1148315290", name: "The Loudest Floor", line: "for CapX AI", cover: "covers/capx-ai.webp", date: "2025-12-20", seconds: 45 }],
   },
   {
     title: "PistachioFi",
     brand: "PistachioFi",
     type: "AI commercial",
     year: "2025",
-    videos: [{ id: "1140256359", cover: "covers/pistachiofi.webp", date: "2025-11-24", seconds: 45 }],
+    videos: [{ id: "1140256359", name: "The Squirrel Lab", line: "for PistachioFi", cover: "covers/pistachiofi.webp", date: "2025-11-24", seconds: 45 }],
   },
   {
     title: "Avantis",
@@ -475,44 +478,44 @@ const projects = [
     type: "AI commercial",
     year: "2025",
     videos: [
-      { id: "1148300624", cover: "covers/avantis.webp", date: "2025-12-20", seconds: 38 },
-      { id: "1150828509", cover: "covers/avantis-02.webp", date: "2026-01-01", seconds: 57 },
-      { id: "1149698559", cover: "covers/avantis-03.webp", date: "2025-12-27", seconds: 59 },
-      { id: "1153815940", date: "2026-01-12", seconds: 47, cover: "https://i.vimeocdn.com/video/2105907510-6192ecccf81dda4b6b4835f2a114cadf812aa780dbfb2ccf1d65ca17934f3aac-d_1280" },
+      { id: "1148300624", name: "As Seen on TV", line: "for Avantis", cover: "covers/avantis.webp", date: "2025-12-20", seconds: 38 },
+      { id: "1150828509", name: "Hold On Tight", line: "for Avantis", cover: "covers/avantis-02.webp", date: "2026-01-01", seconds: 57 },
+      { id: "1149698559", name: "Avantis: Old Money", line: "AI commercial", cover: "covers/avantis-03.webp", date: "2025-12-27", seconds: 59 },
+      { id: "1153815940", name: "Avantis: The Haircut", line: "AI commercial", date: "2026-01-12", seconds: 47, cover: "https://i.vimeocdn.com/video/2105907510-6192ecccf81dda4b6b4835f2a114cadf812aa780dbfb2ccf1d65ca17934f3aac-d_1280" },
     ],
   },  {
     title: "Base App",
     brand: "Base App",
     type: "AI commercial",
     year: "2026",
-    videos: [{ id: "1167796975", cover: "covers/base-app.webp", date: "2026-02-24", seconds: 45 }],
+    videos: [{ id: "1167796975", name: "Everything on Base", line: "for Base App", cover: "covers/base-app.webp", date: "2026-02-24", seconds: 45 }],
   },
   {
     title: "Zora",
     brand: "Zora",
     type: "AI commercial",
     year: "2026",
-    videos: [{ id: "1167803758", cover: "covers/zora.webp", date: "2026-02-24", seconds: 28 }],
+    videos: [{ id: "1167803758", name: "The Long Stare", line: "for Zora", cover: "covers/zora.webp", date: "2026-02-24", seconds: 28 }],
   },
   {
     title: "Moku Games",
     brand: "Moku Games",
     type: "AI commercial",
     year: "2026",
-    videos: [{ id: "1162632038", cover: "covers/moku-games.webp", date: "2026-02-06", seconds: 42 }],
+    videos: [{ id: "1162632038", name: "On the Air", line: "for Moku Games", cover: "covers/moku-games.webp", date: "2026-02-06", seconds: 42 }],
   },  {
     title: "The Soundgarden",
     client: "The Soundgarden",
     type: "Brand film",
     year: "2026",
-    videos: [{ id: "1247214822", date: "2026-11-16", seconds: 81, cover: "https://i.vimeocdn.com/video/2226916675-462f8bef975f4a0f8dd401a4eb6b845d9d01d47876c12f0a387ad1d466f0dc27-d_1280" }],
+    videos: [{ id: "1247214822", name: "A Forest Breathes", line: "for The Soundgarden", date: "2026-11-16", seconds: 81, cover: "https://i.vimeocdn.com/video/2226916675-462f8bef975f4a0f8dd401a4eb6b845d9d01d47876c12f0a387ad1d466f0dc27-d_1280" }],
   },  {
     title: "Down South Collective",
     client: "Down South Collective",
     type: "Brand film",
     year: "2026",
     videos: [
-      { id: "1253583466", date: "2026-12-08", seconds: 57, cover: "covers/down-south-collective-02.webp" },
+      { id: "1253583466", name: "Last Wave In", line: "for Down South Collective", date: "2026-12-08", seconds: 57, cover: "covers/down-south-collective-02.webp" },
     ],
   },
   {
@@ -520,14 +523,14 @@ const projects = [
     client: "Figma x CapCut",
     type: "Brief film",
     year: "2026",
-    videos: [{ id: "1254621977", date: "2026-12-11", seconds: 99, cover: "covers/figma-x-capcut-v3.webp" }],
+    videos: [{ id: "1254621977", name: "Put That There", line: "for Figma x CapCut", date: "2026-12-11", seconds: 99, cover: "covers/figma-x-capcut-v3.webp" }],
   },
   {
     title: "Returns department",
     client: "CapCut x Contra",
     type: "Brief film",
     year: "2026",
-    videos: [{ id: "1254916037", date: "2026-12-13", seconds: 67, cover: "https://i.vimeocdn.com/video/2236877848-add1d7df93e89db2aeeaab0b8c90ae7c46d90a0a422c2650a8d434fe86b346e6-d_1280" }],
+    videos: [{ id: "1254916037", name: "Returns department", line: "for CapCut x Contra", date: "2026-12-13", seconds: 67, cover: "https://i.vimeocdn.com/video/2236877848-add1d7df93e89db2aeeaab0b8c90ae7c46d90a0a422c2650a8d434fe86b346e6-d_1280" }],
   },
 ];
 
@@ -582,10 +585,10 @@ tiles.forEach(({ p, v, i, size }, n) => {
   } else {
     b.innerHTML = `<span class="in">
       <span class="shade"></span>
-      <span class="cap">${p.title}<small>${label(p, i)}</small></span>
+      <span class="cap">${v.name}<small>${v.line}</small></span>
       <span class="play">${PLAY} Play</span>
       <span class="yr">${p.year}</span></span>`;
-    const alt = `${p.title}${p.videos.length > 1 ? " " + label(p, i) : ""}, ${p.type.toLowerCase()} by VIZZ`;
+    const alt = `${v.name}${v.line.startsWith("for ") ? " " + v.line : ""}, ${p.type.toLowerCase()} by VIZZ`;
     cover(v).then(src => {
       if (!src) return;
       const set = src.startsWith("covers/")
@@ -610,10 +613,16 @@ let current = null;
 
 function play(p, i) {
   current = { p, i };
+  const v = p.videos[i];
+  document.getElementById("v-title").textContent = v.name;
+  document.getElementById("v-line").textContent = `${v.line}, ${p.year}`;
+  const story = document.getElementById("v-story");
+  story.hidden = !v.story;
+  story.innerHTML = (v.story || []).map(([k, t]) => `<span><b>${k}</b> ${t}</span>`).join(" ");
   gtag("event", "video_play", { project: p.title, video: label(p, i), video_id: p.videos[i].id });
   cuts.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", k === i));
   player.innerHTML = `<iframe src="https://player.vimeo.com/video/${p.videos[i].id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1"
-    allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${p.title} ${label(p, i)}"></iframe>`;
+    allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${p.videos[i].name}"></iframe>`;
   if (!window.Vimeo) return;
   const vp = new Vimeo.Player(player.querySelector("iframe"));
   // Cut away just before the last frame, before Vimeo can show its "More from ..." screen.
@@ -627,7 +636,7 @@ async function showEnd() {
   if (!player.querySelector("iframe")) return;
   const { p, i } = current;
   const next = i + 1 < p.videos.length;
-  player.innerHTML = `<div class="end"><div><button data-go="${i}">↺ Replay</button>${next ? `<button data-go="${i + 1}">${label(p, i + 1)} →</button>` : ""}</div></div>`;
+  player.innerHTML = `<div class="end"><div><button data-go="${i}">↺ Replay</button>${next ? `<button data-go="${i + 1}">${p.videos[i + 1].name} →</button>` : ""}</div></div>`;
   const src = await cover(p.videos[i]);
   const end = player.querySelector(".end");
   if (end && src) end.style.backgroundImage = `linear-gradient(#0005,#0005),url("${src}")`;
@@ -637,15 +646,11 @@ player.addEventListener("click", e => {
   if (go) play(current.p, +go.dataset.go);
 });
 function openProject(p, i, push) {
-  document.getElementById("v-title").textContent = p.title;
-  document.getElementById("v-facts").innerHTML =
-    (p.brand ? `<dt>Brand</dt><dd>${p.brand}</dd>` : `<dt>Client</dt><dd>${p.client}</dd>`) +
-    `<dt>Type</dt><dd>${p.type}</dd><dt>Year</dt><dd>${p.year}</dd>`;
   cuts.innerHTML = "";
   if (p.videos.length > 1) {
     p.videos.forEach((_, k) => {
       const c = document.createElement("button");
-      c.textContent = label(p, k);
+      c.textContent = p.videos[k].name;
       c.addEventListener("click", () => play(p, k));
       cuts.appendChild(c);
     });

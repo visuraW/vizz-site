@@ -53,7 +53,7 @@ nav{align-items:center}
 nav{display:flex;gap:clamp(18px,2.4vw,32px);font-size:clamp(21px,2vw,27px)}
 nav a:hover{text-decoration:underline}
 main{padding:0 var(--side)}
-h1{font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:clamp(12px,3vw,40px) 0 20px}
+h1{font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:clamp(12px,3vw,40px) 0 8px}
 .player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 .player img{height:100%;object-fit:cover}
 .player iframe{position:absolute;inset:0;height:100%;border:0}
@@ -63,12 +63,14 @@ h1{font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:clamp(12p
 .cuts{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .cuts button{padding:4px 12px;border:1px solid var(--line);font-size:18px}
 .cuts button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-dl{display:grid;grid-template-columns:90px 1fr;gap:6px 16px;margin:24px 0 0;font-size:18px;max-width:420px}
-dt{color:var(--muted)} dd{margin:0}
+.line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.story{margin:clamp(28px,3.5vw,48px) 0 0;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
+.story b{font-weight:400;color:var(--muted)}
 h2{font-weight:400;font-size:clamp(28px,3vw,40px);margin:clamp(56px,8vw,100px) 0 16px;border-top:1px solid var(--line);padding-top:24px}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .more a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#f1f1f1}
 .more img{height:100%;object-fit:cover}
+.more small{display:block;font-size:.75em;opacity:.9}
 .more span{position:absolute;left:14px;top:10px;color:#fff;font-size:22px;text-shadow:0 1px 8px #0008}
 .contact{font-size:clamp(26px,3vw,40px);line-height:1.15;margin:clamp(56px,8vw,100px) 0 0}
 .contact a{border-bottom:1px solid currentColor}
@@ -150,16 +152,17 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   </nav>
 </header>
 <main>
-  <h1>Do you feel it?</h1>
+  <h1 id="name">Do you feel it?</h1>
+  <p class="line" id="line">Personal film, 2026</p>
   <div class="player" id="player"></div>
   
-  <dl><dt>Client</dt><dd>Personal</dd><dt>Type</dt><dd>Personal film</dd><dt>Year</dt><dd>2026</dd></dl>
+  <p class="story" id="story" hidden></p>
 
   <h2>More work</h2>
   <div class="more">
-    <a href="/work/the-arrival/"><img src="/covers/sm/arrival-01.webp" alt="The Arrival, brand film by VIZZ" loading="lazy"><span>The Arrival</span></a>
-    <a href="/work/base-batches-002/"><img src="/covers/sm/base-batches-002.webp" alt="Base Batches 002, event film by VIZZ" loading="lazy"><span>Base Batches 002</span></a>
-    <a href="/work/pistachiofi/"><img src="/covers/sm/pistachiofi.webp" alt="PistachioFi, ai commercial by VIZZ" loading="lazy"><span>PistachioFi</span></a>
+    <a href="/work/the-arrival/"><img src="/covers/sm/arrival-01.webp" alt="The Arrival for Hypecraft Events, brand film by VIZZ" loading="lazy"><span>The Arrival<small>for Hypecraft Events</small></span></a>
+    <a href="/work/base-batches-002/"><img src="/covers/sm/base-batches-002.webp" alt="Base Batches 002: The Final Lap for Base, event film by VIZZ" loading="lazy"><span>Base Batches 002: The Final Lap<small>for Base</small></span></a>
+    <a href="/work/pistachiofi/"><img src="/covers/sm/pistachiofi.webp" alt="The Squirrel Lab for PistachioFi, ai commercial by VIZZ" loading="lazy"><span>The Squirrel Lab<small>for PistachioFi</small></span></a>
   </div>
 
   <p class="contact">let's get it made.<br><a href="/#inquiries">Start a project ↗</a> · <a href="mailto:hi@vizzmade.com">hi@vizzmade.com</a> · <a href="https://wa.me/94713417134">WhatsApp</a> · <a href="https://t.me/Viz0005">Telegram</a></p>
@@ -167,7 +170,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257383329","cover":"/covers/do-you-feel-it.webp","name":"Do you feel it? Personal film"}];
+const videos = [{"id":"1257383329","cover":"/covers/do-you-feel-it.webp","name":"Do you feel it?","label":"Personal film","line":"Personal film, 2026","story":""}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -175,12 +178,17 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  document.getElementById("name").textContent = v.name;
+  document.getElementById("line").textContent = v.line;
+  const story = document.getElementById("story");
+  story.hidden = !v.story;
+  story.innerHTML = v.story;
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);
     return;
   }
-  gtag("event", "video_play", { project: "Do you feel it?", video: v.name, video_id: v.id, page: "project" });
+  gtag("event", "video_play", { project: "Do you feel it?", video: v.label, video_id: v.id, page: "project" });
   player.innerHTML = '<iframe src="https://player.vimeo.com/video/' + v.id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + v.name + '"></iframe>';
   if (!window.Vimeo) return;
   const vp = new Vimeo.Player(player.querySelector("iframe"));
