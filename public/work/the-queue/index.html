@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257426198","cover":"/covers/the-queue.webp","name":"The Queue","label":"Original short","line":"Original short, 2026","story":"<p><b>Why I made it</b> Most people have stood in a line without knowing what was at the front of it. In The Queue, a young man asks what everyone is waiting for, gets no answer, and stays. By the time he looks back, every face behind him is his own.</p><p>It follows the spirit of <em>Samuel Beckett</em>’s <em>Waiting for Godot</em>, moved to a closed shop with a line of strangers and half a sandwich.</p>"}];
+const videos = [{"id":"1257426198","ratio":1.3427,"cover":"/covers/the-queue.webp","name":"The Queue","label":"Original short","line":"Original short, 2026","story":"<p><b>Why I made it</b> Most people have stood in a line without knowing what was at the front of it. In The Queue, a young man asks what everyone is waiting for, gets no answer, and stays. By the time he looks back, every face behind him is his own.</p><p>It follows the spirit of <em>Samuel Beckett</em>’s <em>Waiting for Godot</em>, moved to a closed shop with a line of strangers and half a sandwich.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -183,6 +183,8 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  // Films that aren't 16:9 carry their own ratio, so the player fits them without black bars.
+  player.style.cssText = v.ratio ? "aspect-ratio:" + v.ratio + (v.ratio < 1.7 ? ";width:min(100%," + 80 * v.ratio + "vh)" : "") : "";
   document.getElementById("name").textContent = v.name;
   document.getElementById("line").textContent = v.line;
   const story = document.getElementById("story");

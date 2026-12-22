@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257385471","cover":"/covers/the-right-size.webp","name":"The Right Size","label":"Original short","line":"Original short, 2026","story":"<p><b>Why I made it</b> Some problems never get solved. They just get hidden well enough for everyone to go home. The Right Size turns that habit into a street scene: a hole with no bottom, four neighbours with small ideas, and a traffic cone to end the discussion.</p><p>It grew out of <em>Shinichi Hoshi</em>’s short story <em>Hey, Come Out!</em>, and takes its straight-faced humour from <em>Roy Andersson</em> and <em>Aki Kaurismäki</em>. The unease of the empty night comes from <em>Courage the Cowardly Dog</em>.</p>"}];
+const videos = [{"id":"1257385471","ratio":1.3333,"cover":"/covers/the-right-size.webp","name":"The Right Size","label":"Original short","line":"Original short, 2026","story":"<p><b>Why I made it</b> Some problems never get solved. They just get hidden well enough for everyone to go home. The Right Size turns that habit into a street scene: a hole with no bottom, four neighbours with small ideas, and a traffic cone to end the discussion.</p><p>It grew out of <em>Shinichi Hoshi</em>’s short story <em>Hey, Come Out!</em>, and takes its straight-faced humour from <em>Roy Andersson</em> and <em>Aki Kaurismäki</em>. The unease of the empty night comes from <em>Courage the Cowardly Dog</em>.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -183,6 +183,8 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  // Films that aren't 16:9 carry their own ratio, so the player fits them without black bars.
+  player.style.cssText = v.ratio ? "aspect-ratio:" + v.ratio + (v.ratio < 1.7 ? ";width:min(100%," + 80 * v.ratio + "vh)" : "") : "";
   document.getElementById("name").textContent = v.name;
   document.getElementById("line").textContent = v.line;
   const story = document.getElementById("story");

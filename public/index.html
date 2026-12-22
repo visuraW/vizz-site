@@ -364,7 +364,7 @@ const projects = [
     client: "Personal",
     type: "Original short",
     year: "2026",
-    videos: [{ id: "1257426198", name: "The Queue", line: "Original short", cover: "covers/the-queue.webp", date: "2026-12-22", seconds: 49,
+    videos: [{ id: "1257426198", ratio: 1.3427, name: "The Queue", line: "Original short", cover: "covers/the-queue.webp", date: "2026-12-22", seconds: 49,
       story: [["Why I made it", "Most people have stood in a line without knowing what was at the front of it. In The Queue, a young man asks what everyone is waiting for, gets no answer, and stays. By the time he looks back, every face behind him is his own.\n\nIt follows the spirit of *Samuel Beckett*’s *Waiting for Godot*, moved to a closed shop with a line of strangers and half a sandwich."]] }],
   },
   {
@@ -372,7 +372,7 @@ const projects = [
     client: "Personal",
     type: "Original short",
     year: "2026",
-    videos: [{ id: "1257385471", name: "The Right Size", line: "Original short", cover: "covers/the-right-size.webp", date: "2026-12-22", seconds: 50,
+    videos: [{ id: "1257385471", ratio: 1.3333, name: "The Right Size", line: "Original short", cover: "covers/the-right-size.webp", date: "2026-12-22", seconds: 50,
       story: [["Why I made it", "Some problems never get solved. They just get hidden well enough for everyone to go home. The Right Size turns that habit into a street scene: a hole with no bottom, four neighbours with small ideas, and a traffic cone to end the discussion.\n\nIt grew out of *Shinichi Hoshi*’s short story *Hey, Come Out!*, and takes its straight-faced humour from *Roy Andersson* and *Aki Kaurismäki*. The unease of the empty night comes from *Courage the Cowardly Dog*."]] }],
   },
   {
@@ -412,7 +412,7 @@ const projects = [
     client: "Exploration Recordings",
     type: "Brand film",
     year: "2026",
-    videos: [{ id: "1257383997", name: "Explore / Exploration", line: "for Exploration Recordings", cover: "covers/exploration-recordings-v3.webp", date: "2026-12-22", seconds: 51 }],
+    videos: [{ id: "1257383997", ratio: 1.3333, name: "Explore / Exploration", line: "for Exploration Recordings", cover: "covers/exploration-recordings-v3.webp", date: "2026-12-22", seconds: 51 }],
   },
   {
     title: "THEMEMBERSONLY",
@@ -510,7 +510,7 @@ const projects = [
     brand: "Zora",
     type: "AI commercial",
     year: "2026",
-    videos: [{ id: "1167803758", name: "The Long Stare", line: "for Zora", cover: "covers/zora.webp", date: "2026-02-24", seconds: 28 }],
+    videos: [{ id: "1167803758", ratio: 1.7877, name: "The Long Stare", line: "for Zora", cover: "covers/zora.webp", date: "2026-02-24", seconds: 28 }],
   },
   {
     title: "Moku Games",
@@ -639,6 +639,8 @@ function play(p, i) {
   story.classList.toggle("long", text.length > 250);
   gtag("event", "video_play", { project: p.title, video: label(p, i), video_id: p.videos[i].id });
   cuts.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", k === i));
+  // Films that aren't 16:9 set "ratio" (width / height), so the player fits them without black bars.
+  player.style.cssText = v.ratio ? `aspect-ratio:${v.ratio};width:${v.ratio < 1.7 ? `min(100%,${80 * v.ratio}vh)` : "100%"}` : "";
   player.innerHTML = `<iframe src="https://player.vimeo.com/video/${p.videos[i].id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1"
     allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${p.videos[i].name}"></iframe>`;
   if (!window.Vimeo) return;

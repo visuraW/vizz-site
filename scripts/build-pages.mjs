@@ -164,7 +164,7 @@ ${header}
 <footer><span>© ${new Date().getFullYear()} VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = ${JSON.stringify(p.videos.map((v, i) => ({ id: v.id, cover: v.cover.startsWith("http") ? v.cover : "/" + v.cover, name: v.name, label: label(p, i), line: `${v.line}, ${p.year}`, story: storyHtml(v) })))};
+const videos = ${JSON.stringify(p.videos.map((v, i) => ({ id: v.id, ratio: v.ratio, cover: v.cover.startsWith("http") ? v.cover : "/" + v.cover, name: v.name, label: label(p, i), line: `${v.line}, ${p.year}`, story: storyHtml(v) })))};
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -172,6 +172,8 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  // Films that aren't 16:9 carry their own ratio, so the player fits them without black bars.
+  player.style.cssText = v.ratio ? "aspect-ratio:" + v.ratio + (v.ratio < 1.7 ? ";width:min(100%," + 80 * v.ratio + "vh)" : "") : "";
   document.getElementById("name").textContent = v.name;
   document.getElementById("line").textContent = v.line;
   const story = document.getElementById("story");

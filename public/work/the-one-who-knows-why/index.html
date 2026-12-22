@@ -183,6 +183,8 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  // Films that aren't 16:9 carry their own ratio, so the player fits them without black bars.
+  player.style.cssText = v.ratio ? "aspect-ratio:" + v.ratio + (v.ratio < 1.7 ? ";width:min(100%," + 80 * v.ratio + "vh)" : "") : "";
   document.getElementById("name").textContent = v.name;
   document.getElementById("line").textContent = v.line;
   const story = document.getElementById("story");

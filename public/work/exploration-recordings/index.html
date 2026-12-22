@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257383997","cover":"/covers/exploration-recordings-v3.webp","name":"Explore / Exploration","label":"Brand film","line":"for Exploration Recordings, 2026","story":""}];
+const videos = [{"id":"1257383997","ratio":1.3333,"cover":"/covers/exploration-recordings-v3.webp","name":"Explore / Exploration","label":"Brand film","line":"for Exploration Recordings, 2026","story":""}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
@@ -183,6 +183,8 @@ function show(i, autoplay) {
   current = i;
   document.querySelectorAll("#cuts button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const v = videos[i];
+  // Films that aren't 16:9 carry their own ratio, so the player fits them without black bars.
+  player.style.cssText = v.ratio ? "aspect-ratio:" + v.ratio + (v.ratio < 1.7 ? ";width:min(100%," + 80 * v.ratio + "vh)" : "") : "";
   document.getElementById("name").textContent = v.name;
   document.getElementById("line").textContent = v.line;
   const story = document.getElementById("story");
