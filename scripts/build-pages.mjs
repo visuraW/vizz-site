@@ -27,7 +27,7 @@ const small = src => src.startsWith("covers/") ? "/" + src.replace("covers/", "c
 const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // "Coast Road for The Weekend Calling"; films with no "for" line are just their name.
 const full = v => v.line.startsWith("for ") && !v.name.startsWith(v.line.slice(4) + ":") ? `${v.name} ${v.line}` : v.name;
-const storyHtml = v => v.story ? `<p>${v.story.map(([k, t]) => `<b>${esc(k)}</b> ${esc(t)}`).join(" ").replaceAll("\n\n", "</p><p>").replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>` : "";
+const storyHtml = v => v.story ? `<p>${v.story.map(([k, t]) => `<b>${esc(k)}</b> ${esc(t)}`).join("\n\n").replaceAll("\n\n", "</p><p>").replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>` : "";
 const iso = s => `PT${Math.floor(s / 60)}M${s % 60}S`;
 
 rmSync(PUB + "work", { recursive: true, force: true });
@@ -126,12 +126,11 @@ h1{font-weight:400;font-size:clamp(32px,2.8vw,40px);line-height:1;margin:clamp(1
 .cuts button{padding:4px 12px;border:1px solid var(--line);font-size:18px}
 .cuts button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .line{margin:0 0 clamp(16px,2vw,24px);color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2;text-align:center}
-.story{margin:clamp(28px,3.5vw,48px) auto 0;text-align:center;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
+.story{margin:clamp(28px,3.5vw,48px) auto 0;text-align:center;max-width:32em;font-size:clamp(21px,1.7vw,25px);line-height:1.35;text-wrap:pretty}
 .story b{font-weight:400;color:var(--muted)}
 .story p{margin:0}
 .story em{font-style:italic;padding:0 .12em;background:#efefef;-webkit-box-decoration-break:clone;box-decoration-break:clone} /* references: *like this* in the text */
 .story p+p{margin-top:.8em}
-.story.long{max-width:32em;font-size:clamp(21px,1.7vw,25px);line-height:1.35}
 h2{font-weight:400;font-size:clamp(24px,2vw,28px);margin:clamp(56px,8vw,100px) 0 16px;border-top:1px solid var(--line);padding-top:24px}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .more a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#f1f1f1}
@@ -152,7 +151,7 @@ ${header}
   <p class="line" id="line">${esc(first.line)}, ${p.year}</p>
   <div class="player" id="player"></div>
   ${count > 1 ? `<div class="cuts" id="cuts">${p.videos.map((v, i) => `<button data-i="${i}">${esc(v.name)}</button>`).join("")}</div>` : ""}
-  <div class="story${storyHtml(first).length > 270 ? " long" : ""}" id="story"${first.story ? "" : " hidden"}>${storyHtml(first)}</div>
+  <div class="story" id="story"${first.story ? "" : " hidden"}>${storyHtml(first)}</div>
 
   <h2>More work</h2>
   <div class="more">
@@ -179,7 +178,6 @@ function show(i, autoplay) {
   const story = document.getElementById("story");
   story.hidden = !v.story;
   story.innerHTML = v.story;
-  story.classList.toggle("long", v.story.length > 270);
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);
