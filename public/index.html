@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VIZZ</title>
+<title>VIZZMADE</title>
 <meta name="description" content="VIZZ makes AI commercials, launch videos and brand films, plus video editing, for startups and brands worldwide, from San Francisco tech teams to Web3.">
 <link rel="canonical" href="https://vizzmade.com/">
 <meta property="og:type" content="website">
@@ -738,9 +738,6 @@ document.querySelector(".brand-block > a").addEventListener("click", e => {
   wash.classList.add("on");
   setTimeout(() => { toTop(); wash.classList.remove("on"); }, 450);
 });
-
-// When the visitor switches to another tab, the tab title quietly says "VIZZ HERE."
-document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "VIZZ HERE." : "VIZZ"; });
 
 // Respect reduced-motion settings: freeze the thermal animation.
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("svg").forEach(v => v.pauseAnimations && v.pauseAnimations());

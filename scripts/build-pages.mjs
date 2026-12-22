@@ -36,7 +36,7 @@ for (const [n, p] of projects.entries()) {
   const s = slug(p), url = `${SITE}/work/${s}/`;
   const first = p.videos[0];
   const count = p.videos.length;
-  const title = `${count > 1 ? p.title : full(first)} — ${p.type} by VIZZ`;
+  const title = `${count > 1 ? p.title : full(first)} — ${p.type} by VIZZMADE`;
   // Search wording per type: shown only to Google (page description and video data), never on the page.
   const KEYWORDS = {
     "AI commercial": "AI commercial and AI video ad",
