@@ -12,7 +12,7 @@ and a cover image URL.
 
 ## Fonts
 
-- Rubik Black (placeholder for the name), Host Grotesk (bold for titles, medium for everything else): both SIL Open Font License, served from `public/fonts/`.
+- Rubik Black (placeholder for the name), Vizz Sans (bold for titles, medium for everything else): a Latin subset of TeX Gyre Heros, a free Helvetica-style font under the GUST Font License, renamed as that licence asks. Both are served from `public/fonts/`.
 
 ## Project pages
 
