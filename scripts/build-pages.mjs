@@ -152,7 +152,7 @@ ${header}
   <p class="line" id="line">${esc(first.line)}, ${p.year}</p>
   <div class="player" id="player"></div>
   ${count > 1 ? `<div class="cuts" id="cuts">${p.videos.map((v, i) => `<button data-i="${i}">${esc(v.name)}</button>`).join("")}</div>` : ""}
-  <div class="story${storyHtml(first).length > 420 ? " long" : ""}" id="story"${first.story ? "" : " hidden"}>${storyHtml(first)}</div>
+  <div class="story${storyHtml(first).length > 270 ? " long" : ""}" id="story"${first.story ? "" : " hidden"}>${storyHtml(first)}</div>
 
   <h2>More work</h2>
   <div class="more">
@@ -177,7 +177,7 @@ function show(i, autoplay) {
   const story = document.getElementById("story");
   story.hidden = !v.story;
   story.innerHTML = v.story;
-  story.classList.toggle("long", v.story.length > 420);
+  story.classList.toggle("long", v.story.length > 270);
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);

@@ -188,7 +188,7 @@ function show(i, autoplay) {
   const story = document.getElementById("story");
   story.hidden = !v.story;
   story.innerHTML = v.story;
-  story.classList.toggle("long", v.story.length > 420);
+  story.classList.toggle("long", v.story.length > 270);
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);

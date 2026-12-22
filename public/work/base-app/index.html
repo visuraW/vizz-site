@@ -167,7 +167,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <div class="more">
     <a href="/work/down-south-collective/"><img src="/covers/sm/down-south-collective-02.webp" alt="Last Wave In for Down South Collective, brand film by VIZZ" loading="lazy"><span>Last Wave In<small>for Down South Collective</small></span></a>
     <a href="/work/arms-arms-arms/"><img src="https://i.vimeocdn.com/video/2237856394-2b8bd22a08a313498fa4cfbb0dd08e23b4edf4e027a32616f95acd6607e9ae48-d_1280" alt="Arms! Arms! Arms?, original short by VIZZ" loading="lazy"><span>Arms! Arms! Arms?<small>Original short</small></span></a>
-    <a href="/work/the-one-who-knows-why/"><img src="/covers/sm/the-one-who-knows-why.webp" alt="The one who knows why, personal film by VIZZ" loading="lazy"><span>The one who knows why<small>Personal film</small></span></a>
+    <a href="/work/hello-events/"><img src="/covers/sm/hello-events.webp" alt="Above the Valley for Hello Events, brand film by VIZZ" loading="lazy"><span>Above the Valley<small>for Hello Events</small></span></a>
   </div>
 
   <p class="contact">let’s get it made.<br><a href="/#inquiries">Start a project ↗</a> · <a href="mailto:hi@vizzmade.com">hi@vizzmade.com</a> · <a href="https://wa.me/94713417134">WhatsApp</a> · <a href="https://t.me/Viz0005">Telegram</a></p>
@@ -188,7 +188,7 @@ function show(i, autoplay) {
   const story = document.getElementById("story");
   story.hidden = !v.story;
   story.innerHTML = v.story;
-  story.classList.toggle("long", v.story.length > 420);
+  story.classList.toggle("long", v.story.length > 270);
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);

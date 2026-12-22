@@ -167,7 +167,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <div class="more">
     <a href="/work/the-soundgarden/"><img src="/covers/sm/the-soundgarden.webp" alt="A Forest Breathes for The Soundgarden, brand film by VIZZ" loading="lazy"><span>A Forest Breathes<small>for The Soundgarden</small></span></a>
     <a href="/work/returns-department/"><img src="https://i.vimeocdn.com/video/2236877848-add1d7df93e89db2aeeaab0b8c90ae7c46d90a0a422c2650a8d434fe86b346e6-d_1280" alt="Returns department for CapCut x Contra, brief film by VIZZ" loading="lazy"><span>Returns department<small>for CapCut x Contra</small></span></a>
-    <a href="/work/hello-events/"><img src="/covers/sm/hello-events.webp" alt="Above the Valley for Hello Events, brand film by VIZZ" loading="lazy"><span>Above the Valley<small>for Hello Events</small></span></a>
+    <a href="/work/the-right-size/"><img src="/covers/sm/the-right-size.webp" alt="The Right Size, original short by VIZZ" loading="lazy"><span>The Right Size<small>Original short</small></span></a>
   </div>
 
   <p class="contact">let’s get it made.<br><a href="/#inquiries">Start a project ↗</a> · <a href="mailto:hi@vizzmade.com">hi@vizzmade.com</a> · <a href="https://wa.me/94713417134">WhatsApp</a> · <a href="https://t.me/Viz0005">Telegram</a></p>
@@ -188,7 +188,7 @@ function show(i, autoplay) {
   const story = document.getElementById("story");
   story.hidden = !v.story;
   story.innerHTML = v.story;
-  story.classList.toggle("long", v.story.length > 420);
+  story.classList.toggle("long", v.story.length > 270);
   if (!autoplay) {
     player.innerHTML = '<img src="' + v.cover + '" alt="' + v.name + ', by VIZZ"><button class="go" aria-label="Play ' + v.name + '"><span>' + PLAY + ' Play</span></button>';
     player.querySelector(".go").onclick = () => show(i, true);
