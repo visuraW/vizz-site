@@ -38,6 +38,7 @@
 /* Placeholder name font until the final one arrives; the thermal look comes from the SVG filter, not the font. */
 @font-face{font-family:Name;src:url(fonts/rubik-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:block}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 
 :root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#e6e6e6;--tile:#f1f1f1;--gutter:clamp(16px,3vw,40px);--side:max(var(--gutter),calc((100vw - 1800px) / 2))} /* --side caps the content at 1800px on big monitors */
 *{box-sizing:border-box}
@@ -160,6 +161,7 @@ dialog::backdrop{background:var(--bg)}
 .story{margin:clamp(28px,3.5vw,48px) 0 0;max-width:34em;font-size:clamp(25px,2.6vw,38px);line-height:1.22;text-wrap:pretty}
 .story b{font-weight:400;color:var(--muted)}
 .story p{margin:0}
+.story em{font-style:italic;padding:0 .12em;background:#efefef;-webkit-box-decoration-break:clone;box-decoration-break:clone} /* references: *like this* in the text */
 .story p+p{margin-top:.8em}
 .story.long{max-width:32em;font-size:clamp(21px,1.7vw,25px);line-height:1.35}
 
@@ -346,7 +348,7 @@ dialog::backdrop{background:var(--bg)}
 // videos switch by name. A video without a "cover" uses its Vimeo thumbnail.
 // "title" sets the page link (/work/<title>/), so don't change it. What visitors see is each video's
 // "name" and the "line" under it. Optional text under the video, hidden until it's added:
-//   story: [["The brief", "..."], ["The idea", "..."]]   or, for own films (Original short, Personal film), [["Why I made it", "..."]]. Use \n\n between paragraphs. Keep the text itself out of the first person.
+//   story: [["The brief", "..."], ["The idea", "..."]]   or, for own films (Original short, Personal film), [["Why I made it", "..."]]. Use \n\n between paragraphs and *stars* around references to highlight them. Keep the text itself out of the first person.
 // Work made for a brand through another company uses "brand" instead of "client".
 const projects = [
   {
@@ -355,7 +357,7 @@ const projects = [
     type: "Original short",
     year: "2026",
     videos: [{ id: "1255575485", name: "Arms! Arms! Arms?", line: "Original short", date: "2026-12-15", seconds: 41, cover: "https://i.vimeocdn.com/video/2237856394-2b8bd22a08a313498fa4cfbb0dd08e23b4edf4e027a32616f95acd6607e9ae48-d_1280",
-      story: [["Why I made it", "A quick sale can cost more than it pays. Dale sells arms from a street cart, and when his only customer holds out the money, he lets go of something he needs himself. It plays like a joke and leaves a little sadness behind.\n\nHis world takes after Harmony Korine’s Gummo, Napoleon Dynamite and Roy Andersson: real-looking faces, grainy handheld shots, slow talk, and a street where nothing strange gets a second look.\n\nThe characters, script, edit, colour and sound are all the work of one person, and this is the first episode of a planned series."]] }],
+      story: [["Why I made it", "A quick sale can cost more than it pays. Dale sells arms from a street cart, and when his only customer holds out the money, he lets go of something he needs himself. It plays like a joke and leaves a little sadness behind.\n\nHis world takes after *Harmony Korine*’s *Gummo*, *Napoleon Dynamite* and *Roy Andersson*: real-looking faces, grainy handheld shots, slow talk, and a street where nothing strange gets a second look."]] }],
   },
   {
     title: "The Right Size",
@@ -363,7 +365,7 @@ const projects = [
     type: "Original short",
     year: "2026",
     videos: [{ id: "1257385471", name: "The Right Size", line: "Original short", cover: "covers/the-right-size.webp", date: "2026-12-22", seconds: 50,
-      story: [["Why I made it", "Some problems never get solved. They just get hidden well enough for everyone to go home. The Right Size turns that habit into a street scene: a hole with no bottom, four neighbours with small ideas, and a traffic cone to end the discussion.\n\nIt grew out of Shinichi Hoshi’s short story Hey, Come Out!, and takes its straight-faced humour from Roy Andersson and Aki Kaurismäki. The unease of the empty night comes from Courage the Cowardly Dog."]] }],
+      story: [["Why I made it", "Some problems never get solved. They just get hidden well enough for everyone to go home. The Right Size turns that habit into a street scene: a hole with no bottom, four neighbours with small ideas, and a traffic cone to end the discussion.\n\nIt grew out of *Shinichi Hoshi*’s short story *Hey, Come Out!*, and takes its straight-faced humour from *Roy Andersson* and *Aki Kaurismäki*. The unease of the empty night comes from *Courage the Cowardly Dog*."]] }],
   },
   {
     title: "Hello Events",
@@ -624,7 +626,7 @@ function play(p, i) {
   const story = document.getElementById("v-story");
   story.hidden = !v.story;
   const text = (v.story || []).map(([k, t]) => `<b>${k}</b> ${t}`).join(" ");
-  story.innerHTML = `<p>${text.replaceAll("\n\n", "</p><p>")}</p>`;
+  story.innerHTML = `<p>${text.replaceAll("\n\n", "</p><p>").replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`;
   story.classList.toggle("long", text.length > 400);
   gtag("event", "video_play", { project: p.title, video: label(p, i), video_id: p.videos[i].id });
   cuts.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", k === i));
