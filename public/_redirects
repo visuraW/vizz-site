@@ -5,3 +5,7 @@
 /x  /?utm_source=x&utm_medium=profile&utm_campaign=bio 302
 /be /?utm_source=behance&utm_medium=profile&utm_campaign=bio 302
 /cv /?utm_source=cv&utm_medium=resume&utm_campaign=job_applications 302
+
+# Renamed project: keep old links working.
+/work/figma-x-capcut/ /work/figma-x-contra/ 301
+/work/figma-x-capcut /work/figma-x-contra/ 301
