@@ -161,7 +161,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <p class="line" id="line">for Magical Sky, 2026</p>
   <div class="player" id="player"></div>
   <div class="cuts" id="cuts"><button data-i="0">Before the Music</button><button data-i="1">Shades On</button><button data-i="2">Body Heat</button></div>
-  <div class="story" id="story" hidden></div>
+  <div class="story" id="story"><p><b>The brief</b> Build anticipation for an artist before the night itself. <b>The idea</b> Tell it like a myth. Before music had a sound there was a line, and it lasted through every age to reach this one night.</p></div>
 
   <h2>More work</h2>
   <div class="more">
@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1244720096","cover":"/covers/magical-sky-01.webp","name":"Before the Music","label":"No. 01","line":"for Magical Sky, 2026","story":""},{"id":"1244721930","cover":"/covers/magical-sky-02.webp","name":"Shades On","label":"No. 02","line":"for Magical Sky, 2026","story":""},{"id":"1239257105","cover":"/covers/magical-sky-03.webp","name":"Body Heat","label":"No. 03","line":"for Magical Sky, 2026","story":""}];
+const videos = [{"id":"1244720096","cover":"/covers/magical-sky-01.webp","name":"Before the Music","label":"No. 01","line":"for Magical Sky, 2026","story":"<p><b>The brief</b> Build anticipation for an artist before the night itself. <b>The idea</b> Tell it like a myth. Before music had a sound there was a line, and it lasted through every age to reach this one night.</p>"},{"id":"1244721930","cover":"/covers/magical-sky-02.webp","name":"Shades On","label":"No. 02","line":"for Magical Sky, 2026","story":""},{"id":"1239257105","cover":"/covers/magical-sky-03.webp","name":"Body Heat","label":"No. 03","line":"for Magical Sky, 2026","story":""}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;

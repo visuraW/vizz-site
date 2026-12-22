@@ -161,7 +161,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <p class="line" id="line">for Exploration Recordings, 2026</p>
   <div class="player" id="player"></div>
   
-  <div class="story" id="story" hidden></div>
+  <div class="story long" id="story"><p><b>The brief</b> Introduce the record label Exploration Recordings. <b>The idea</b> Build everything from one word. To explore is to treat sound as a place: one sound leads to a deeper one, and each step goes somewhere new. Keep going for years and exploring turns people into visionaries. That is exploration, and that is where the label gets its name.</p></div>
 
   <h2>More work</h2>
   <div class="more">
@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1257383997","ratio":1.3333,"cover":"/covers/exploration-recordings-v3.webp","name":"Explore / Exploration","label":"Brand film","line":"for Exploration Recordings, 2026","story":""}];
+const videos = [{"id":"1257383997","ratio":1.3333,"cover":"/covers/exploration-recordings-v3.webp","name":"Explore / Exploration","label":"Brand film","line":"for Exploration Recordings, 2026","story":"<p><b>The brief</b> Introduce the record label Exploration Recordings. <b>The idea</b> Build everything from one word. To explore is to treat sound as a place: one sound leads to a deeper one, and each step goes somewhere new. Keep going for years and exploring turns people into visionaries. That is exploration, and that is where the label gets its name.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;

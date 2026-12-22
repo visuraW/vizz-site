@@ -161,7 +161,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
   <p class="line" id="line">for Figma x Contra, 2026</p>
   <div class="player" id="player"></div>
   <div class="cuts" id="cuts"><button data-i="0">Put That There</button><button data-i="1">The Fortune Clay</button></div>
-  <div class="story" id="story" hidden></div>
+  <div class="story long" id="story"><p><b>The idea</b> In 1979, researchers at <em>MIT</em> built <em>Put That There</em>, a demo where a person moved shapes around a big screen just by pointing and speaking. This film gives the same order to today’s AI, and it ends up giving the <em>Venus de Milo</em> her arms back.</p><p>It comes from a love of the old MIT archives, where the future was being tested on camera long before anyone had it at home.</p></div>
 
   <h2>More work</h2>
   <div class="more">
@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:48px var(--side) 32px;
 <footer><span>© 2026 VIZZ</span><a href="/">All work →</a></footer>
 <script>
 // Videos for this page; the cover shows first and Vimeo only loads when someone presses play.
-const videos = [{"id":"1254621977","cover":"/covers/figma-x-capcut-v3.webp","name":"Put That There","label":"No. 01","line":"for Figma x Contra, 2026","story":""},{"id":"1257444490","cover":"/covers/the-fortune-clay.webp","name":"The Fortune Clay","label":"No. 02","line":"for Figma x Contra, 2026","story":""}];
+const videos = [{"id":"1254621977","cover":"/covers/figma-x-capcut-v3.webp","name":"Put That There","label":"No. 01","line":"for Figma x Contra, 2026","story":"<p><b>The idea</b> In 1979, researchers at <em>MIT</em> built <em>Put That There</em>, a demo where a person moved shapes around a big screen just by pointing and speaking. This film gives the same order to today’s AI, and it ends up giving the <em>Venus de Milo</em> her arms back.</p><p>It comes from a love of the old MIT archives, where the future was being tested on camera long before anyone had it at home.</p>"},{"id":"1257444490","cover":"/covers/the-fortune-clay.webp","name":"The Fortune Clay","label":"No. 02","line":"for Figma x Contra, 2026","story":"<p><b>The idea</b> Late-night TV used to sell things that could not possibly work, with a straight face and a phone number. The Fortune Clay brings back those <em>old late-night TV adverts</em>, with their shaky promises and “call now” energy.</p><p>The product is Doug, a lump of clay that knows your next 47 minutes. Doug is never wrong, just never right in the way callers hoped.</p>"}];
 const player = document.getElementById("player");
 const PLAY = '<svg class="pi" viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>';
 let current = 0;
