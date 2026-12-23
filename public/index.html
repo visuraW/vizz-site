@@ -163,6 +163,16 @@ dialog::backdrop{background:var(--bg)}
 .story p{margin:0}
 .story em{font-style:italic;padding:0 .12em;background:#efefef;-webkit-box-decoration-break:clone;box-decoration-break:clone} /* references: *like this* in the text */
 .story p+p{margin-top:.8em}
+.next{margin:clamp(48px,6vw,88px) 0 clamp(16px,3vw,40px)}
+.next p{margin:0 0 14px;text-align:center;color:var(--muted);font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.next a{position:relative;display:block;aspect-ratio:21/9;overflow:hidden;background:var(--tile);color:#fff}
+.next img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.next a:hover img{transform:scale(1.02)}
+.next a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006,#0000 45%,#0005)}
+.next span{position:absolute;left:16px;top:12px;right:16px;z-index:1;font-size:clamp(24px,2.8vw,40px);line-height:1.1;text-wrap:balance}
+.next small{display:block;font-size:.6em;opacity:.9;margin-top:4px}
+.next i{position:absolute;left:16px;bottom:14px;z-index:1;font-style:normal;font-size:20px;display:flex;align-items:center;gap:8px}
+@media (max-width:760px){.next a{aspect-ratio:16/9}}
 
 @media (max-width:1100px){
   .inq{grid-template-columns:minmax(0,1fr)}
@@ -339,6 +349,7 @@ dialog::backdrop{background:var(--bg)}
     <div class="player" id="v-player"></div>
     <div class="cuts" id="v-cuts" role="group" aria-label="Videos in this project"></div>
     <div class="story" id="v-story" hidden></div>
+    <div class="next"><p>Next film</p><a id="v-next"></a></div>
   </div>
 </dialog>
 
@@ -638,10 +649,38 @@ tiles.forEach(({ p, v, i, size }, n) => {
 const dlg = document.getElementById("viewer");
 const player = document.getElementById("v-player");
 const cuts = document.getElementById("v-cuts");
+const nextLink = document.getElementById("v-next");
 let current = null;
+
+// The film after this one in homepage order; after the last one it starts again from the top.
+const films = tiles.filter(t => t.v);
+const nextOf = ({ p, i }) => films[(films.findIndex(t => t.p === p && t.i === i) + 1) % films.length];
+function openNext() {
+  const n = nextOf(current);
+  gtag("event", "next_film", { project: n.p.title, video: label(n.p, n.i) });
+  openProject(n.p, n.i, false);
+  // Replace the address instead of adding to history, so Back and Close still return to the grid.
+  history.replaceState({ project: slug(n.p) }, "", `#${key(n.p, n.i)}`);
+  dlg.scrollTo(0, 0);
+  document.getElementById("v-close").focus({ preventScroll: true });
+}
+nextLink.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  openNext();
+});
+function showNext() {
+  const { p, v, i } = nextOf(current);
+  nextLink.href = `/work/${slug(p)}/${p.videos.length > 1 ? "#" + pad(i + 1) : ""}`;
+  nextLink.innerHTML = `<span>${v.name}<small>${v.line}</small></span><i>${PLAY} Play</i>`;
+  cover(v).then(src => {
+    if (src && nextOf(current).v === v) nextLink.insertAdjacentHTML("afterbegin", `<img src="${src}" alt="" loading="lazy" decoding="async">`);
+  });
+}
 
 function play(p, i) {
   current = { p, i };
+  showNext();
   const v = p.videos[i];
   document.getElementById("v-title").textContent = v.name;
   document.getElementById("v-line").textContent = `${v.line}, ${p.year}`;
@@ -667,13 +706,13 @@ function play(p, i) {
 async function showEnd() {
   if (!player.querySelector("iframe")) return;
   const { p, i } = current;
-  const next = i + 1 < p.videos.length;
-  player.innerHTML = `<div class="end"><div><button data-go="${i}">↺ Replay</button>${next ? `<button data-go="${i + 1}">${p.videos[i + 1].name} →</button>` : ""}</div></div>`;
+  player.innerHTML = `<div class="end"><div><button data-go="${i}">↺ Replay</button><button data-next>Next: ${nextOf(current).v.name} →</button></div></div>`;
   const src = await cover(p.videos[i]);
   const end = player.querySelector(".end");
   if (end && src) end.style.backgroundImage = `linear-gradient(#0005,#0005),url("${src}")`;
 }
 player.addEventListener("click", e => {
+  if (e.target.closest("[data-next]")) return openNext();
   const go = e.target.closest("[data-go]");
   if (go) play(current.p, +go.dataset.go);
 });
